@@ -2,7 +2,7 @@ package cromveil.combatnumbers.forge;
 
 import java.util.Map;
 
-import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModContainer;
 import net.minecraftforge.fml.config.ModConfig;
 
@@ -32,7 +32,7 @@ public final class CombatNumbersClient {
 
 	private CombatNumbersClient() {}
 
-	public static void setup(BusGroup modBusGroup, ModContainer container,
+	public static void setup(IEventBus modEventBus, ModContainer container,
 			IConfigState commonConfig) {
 
 		var textManager = new FloatingTextManager();
@@ -41,7 +41,7 @@ public final class CombatNumbersClient {
 
 		var serverStyles = new SyncReceiver(animationResolver, skinResolver);
 
-		var clientConfig = ConfigFiles.of(modBusGroup, container, ModConfig.Type.CLIENT, Configs.CLIENT);
+		var clientConfig = ConfigFiles.of(modEventBus, container, ModConfig.Type.CLIENT, Configs.CLIENT);
 		var config = new MergedConfig(Map.of(
 				Category.COMMON, commonConfig,
 				Category.CLIENT, clientConfig));
@@ -53,7 +53,7 @@ public final class CombatNumbersClient {
 		ClientPacketHandlers.bind(factory, serverStyles);
 
 		var resourcePacks = new ReadResourcePacksModule(skinResolver, animationResolver,
-				new ForgeReloadRegistry());
+				new ForgeReloadRegistry(modEventBus));
 		var theme = new ThemeModule(config, new ThemeLoader(), skinResolver, animationResolver,
 				resourcePacks::resources);
 		resourcePacks.setOnComplete(theme::reload);
