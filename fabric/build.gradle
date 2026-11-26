@@ -65,3 +65,12 @@ fabricApi {
 		// enableClientGameTests = true
 	}
 }
+
+// band-aid solution to clean up game test world, otherwise file structure diff between 26.2 and 26.3 will cause issues
+tasks.register('cleanGameTestWorld', Delete) {
+	delete layout.buildDirectory.dir('run/gameTest/world')
+}
+
+tasks.named('runGameTest') {
+	dependsOn 'cleanGameTestWorld'
+}
