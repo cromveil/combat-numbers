@@ -37,7 +37,7 @@ public class CombatNumbersClient {
 		var skinResolver = new SkinResolver();
 		var animationResolver = new AnimationResolver();
 
-		var commonConfig = ConfigFiles.of(modEventBus, container, ModConfig.Type.COMMON, Configs.COMMON);
+		var commonConfig = ConfigFiles.of(modEventBus, container, ModConfig.Type.LOCAL, Configs.COMMON);
 		var clientConfig = ConfigFiles.of(modEventBus, container, ModConfig.Type.CLIENT, Configs.CLIENT);
 		var config = new MergedConfig(Map.of(
 				Category.COMMON, commonConfig,

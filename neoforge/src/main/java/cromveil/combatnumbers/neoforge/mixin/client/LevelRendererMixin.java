@@ -1,6 +1,5 @@
 package cromveil.combatnumbers.neoforge.mixin.client;
 
-import org.joml.Matrix4fc;
 import org.joml.Vector4f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -8,10 +7,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.blaze3d.resource.GraphicsResourceAllocator;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.DeltaTracker;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.SubmitNodeStorage;
@@ -37,13 +36,12 @@ public abstract class LevelRendererMixin {
 			"Lnet/minecraft/client/renderer/SubmitNodeCollector;Z)V"))
 	private void injectCombatNumbersRender(
 			GraphicsResourceAllocator resourceAllocator,
-			DeltaTracker deltaTracker,
 			boolean renderOutline,
 			CameraRenderState cameraState,
-			Matrix4fc modelViewMatrix,
 			GpuBufferSlice terrainFog,
 			Vector4f fogColor,
 			boolean shouldRenderSky,
+			boolean consistentDepthRequired,
 			CallbackInfo ci) {
 		Minecraft mc = Minecraft.getInstance();
 		RenderContext ctx = MixinBridge.CONTEXT;
@@ -57,7 +55,7 @@ public abstract class LevelRendererMixin {
 		if (ctx == null)
 			return;
 
-		double gameTime = mc.level.getGameTime() + deltaTracker.getGameTimeDeltaPartialTick(false);
+		double gameTime = mc.level.getGameTime() + mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
 		ctx.tickTexts(gameTime);
 
 		if (!ctx.shouldRenderWorld()) {

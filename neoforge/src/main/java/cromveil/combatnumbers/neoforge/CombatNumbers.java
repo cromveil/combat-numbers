@@ -36,7 +36,7 @@ public class CombatNumbers {
 		var lifecycle = new NeoForgeServerLifecycle();
 		var reloadRegistry = new NeoForgeReloadRegistry(modEventBus);
 
-		var config = ConfigFiles.of(modEventBus, container, ModConfig.Type.COMMON, Configs.COMMON);
+		var config = ConfigFiles.of(modEventBus, container, ModConfig.Type.LOCAL, Configs.COMMON);
 		var animationRegistry = new AnimationRegistry();
 		var skinRegistry = new SkinRegistry();
 		var ruleEngine = new RuleEngine<ServerLevel>();
