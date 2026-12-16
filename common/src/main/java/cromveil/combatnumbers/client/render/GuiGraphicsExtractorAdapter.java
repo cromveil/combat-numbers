@@ -4,7 +4,7 @@ import cromveil.combatnumbers.core.StableId;
 import cromveil.combatnumbers.StableIdMapper;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.util.FormattedCharSequence;
 
 public final class GuiGraphicsExtractorAdapter implements IHudRenderContext {
@@ -49,7 +49,7 @@ public final class GuiGraphicsExtractorAdapter implements IHudRenderContext {
 	@Override
 	public void blitSprite(StableId texture, int x, int y, float u, float v, int width,
 			int height, int textureWidth, int textureHeight, int color) {
-		graphics.blit(RenderPipelines.GUI_TEXTURED, StableIdMapper.to(texture), x, y, u, v, width, height,
+		graphics.blit(GuiPipeline.TEXTURED, StableIdMapper.to(texture), x, y, u, v, width, height,
 				textureWidth, textureHeight, color);
 	}
 

@@ -54,8 +54,9 @@ final class WidgetFactory {
 		Object current = opt.get();
 		List values = opt.cycleValues;
 
-		return (AbstractWidget) CycleButton.builder(display, current)
-				.withValues(values)
+		CycleButton.Builder builder = CycleButton.builder(display, current);
+		builder.withValues(values);
+		return (AbstractWidget) builder
 				.displayOnlyValue()
 				.create(x, y, width, Layout.WIDGET_HEIGHT, Component.empty(),
 						(btn, val) -> {

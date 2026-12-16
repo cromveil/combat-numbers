@@ -159,7 +159,7 @@ public class ConfigScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		graphics.centeredText(font, title, width / 2, Layout.titleY(), 0xFFFFFFFF);
 
 		int contentTop = Layout.scissorTop();
@@ -176,10 +176,10 @@ public class ConfigScreen extends Screen {
 		}
 
 		for (AbstractWidget w : rowWidgets) {
-			w.extractRenderState(graphics, mouseX, mouseY, partialTick);
+			w.extractRenderState(graphics);
 		}
 		for (Button b : resetButtons) {
-			b.extractRenderState(graphics, mouseX, mouseY, partialTick);
+			b.extractRenderState(graphics);
 		}
 
 		if (scroll.needsScroll()) {
@@ -187,13 +187,13 @@ public class ConfigScreen extends Screen {
 		}
 
 		if (saveBtn != null) {
-			saveBtn.extractRenderState(graphics, mouseX, mouseY, partialTick);
+			saveBtn.extractRenderState(graphics);
 		}
 		if (cancelBtn != null) {
-			cancelBtn.extractRenderState(graphics, mouseX, mouseY, partialTick);
+			cancelBtn.extractRenderState(graphics);
 		}
 		if (resetAllBtn != null) {
-			resetAllBtn.extractRenderState(graphics, mouseX, mouseY, partialTick);
+			resetAllBtn.extractRenderState(graphics);
 		}
 
 		if (scroll.needsScroll()) {

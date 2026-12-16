@@ -1,6 +1,5 @@
 package cromveil.combatnumbers.neoforge.mixin.client;
 
-import org.joml.Vector4f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -39,8 +38,6 @@ public abstract class LevelRendererMixin {
 			boolean renderOutline,
 			CameraRenderState cameraState,
 			GpuBufferSlice terrainFog,
-			Vector4f fogColor,
-			boolean shouldRenderSky,
 			boolean consistentDepthRequired,
 			CallbackInfo ci) {
 		Minecraft mc = Minecraft.getInstance();

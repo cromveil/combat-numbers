@@ -6,7 +6,6 @@ import cromveil.combatnumbers.client.render.CameraAdapter;
 import cromveil.combatnumbers.client.render.FloatingTextRenderer;
 import cromveil.combatnumbers.client.render.GuiGraphicsExtractorAdapter;
 import cromveil.combatnumbers.client.render.HudStrategy;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
@@ -24,7 +23,7 @@ public abstract class HudMixin {
 
 	@Inject(method = "extractRenderState", at = @At("TAIL"))
 	private void combatnumbers$renderFloatingTextHud(
-			GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+			GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		RenderContext ctx = MixinBridge.CONTEXT;
 		if (ctx == null || !ctx.shouldRenderHud()) {
 			return;
