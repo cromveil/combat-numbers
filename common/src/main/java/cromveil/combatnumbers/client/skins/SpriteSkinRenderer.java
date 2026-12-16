@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import cromveil.combatnumbers.client.render.IGeometrySubmitter;
 import cromveil.combatnumbers.client.render.IHudRenderContext;
 import cromveil.combatnumbers.StableIdMapper;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import org.joml.Matrix4fc;
 
@@ -19,6 +20,7 @@ public class SpriteSkinRenderer implements ISkinRenderer {
 	private final float totalWidth;
 	private final float charHeight;
 	private final CharInfo[] charInfos;
+	private RenderType renderType;
 
 	private record CharInfo(float x, float minU, float maxU, float minV, float maxV, float quadWidth) {
 	}
@@ -34,6 +36,15 @@ public class SpriteSkinRenderer implements ISkinRenderer {
 		this.charHeight = spriteSheet.cellHeight();
 		this.charInfos = buildCharInfos();
 		this.totalWidth = computeTotalWidth();
+	}
+
+	private RenderType renderType() {
+		RenderType type = renderType;
+		if (type == null) {
+			type = RenderTypes.textSeeThrough(StableIdMapper.to(spriteSheet.textureId()));
+			renderType = type;
+		}
+		return type;
 	}
 
 	private CharInfo[] buildCharInfos() {
@@ -80,9 +91,7 @@ public class SpriteSkinRenderer implements ISkinRenderer {
 
 		float startX = -totalWidth / 2f + xOffset;
 
-		var renderType = RenderTypes.textSeeThrough(StableIdMapper.to(spriteSheet.textureId()));
-
-		geom.submitGeometry(poseStack, renderType, (pose, vertexConsumer) -> {
+		geom.submitGeometry(poseStack, renderType(), (pose, vertexConsumer) -> {
 			Matrix4fc matrix = pose.pose();
 			renderChars(vertexConsumer, matrix, startX, yOffset, color, light);
 		});
@@ -129,9 +138,7 @@ public class SpriteSkinRenderer implements ISkinRenderer {
 
 		float startX = -totalWidth / 2f + xOffset;
 
-		var renderType = RenderTypes.textSeeThrough(StableIdMapper.to(spriteSheet.textureId()));
-
-		geom.submitGeometry(poseStack, renderType, (pose, vertexConsumer) -> {
+		geom.submitGeometry(poseStack, renderType(), (pose, vertexConsumer) -> {
 			Matrix4fc matrix = pose.pose();
 			renderChar(vertexConsumer, matrix, index, startX, yOffset, color, light);
 		});
