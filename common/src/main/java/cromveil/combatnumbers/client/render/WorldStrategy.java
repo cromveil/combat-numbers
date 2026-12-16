@@ -16,9 +16,8 @@ public final class WorldStrategy extends BillboardStrategy {
 
 	@Override
 	protected float anchor(Vec3 worldPos) {
-		float depth = BillboardHelper.forwardDepth(cam, worldPos);
-		float guiPixelToWorld = BillboardHelper.guiPixelToWorld(cam, depth);
-		Vec3 camPos = cam.position();
+		float depth = forwardDepth(worldPos);
+		float guiPixelToWorld = guiPixelsToWorld(depth);
 		ps.translate(
 				worldPos.x - camPos.x,
 				worldPos.y - camPos.y,
