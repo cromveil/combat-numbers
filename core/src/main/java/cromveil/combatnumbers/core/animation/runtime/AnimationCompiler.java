@@ -56,10 +56,11 @@ public class AnimationCompiler {
 			boolean stepHasStagger = step.hasStagger() && charCount > 0;
 			int stepChars = stepHasStagger ? charCount : 1;
 
-			for (var entry : step.channels().entrySet()) {
-				Channel ch = entry.getKey();
-				Interpolator interpolator = entry.getValue();
-				int chIdx = ch.ordinal();
+			for (int chIdx = 0; chIdx < Channel.COUNT; chIdx++) {
+				Interpolator interpolator = step.channel(Channel.byIndex(chIdx));
+				if (interpolator == null) {
+					continue;
+				}
 
 				float[] resolvedStarts = new float[charCount];
 				float explicitStart = interpolator.startValue();
