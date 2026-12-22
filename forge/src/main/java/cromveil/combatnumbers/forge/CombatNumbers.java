@@ -64,7 +64,7 @@ public class CombatNumbers {
 		);
 
 		if (FMLEnvironment.dist == Dist.CLIENT) {
-			CombatNumbersClient.setup(modBusGroup, container, network, commonConfig);
+			CombatNumbersClient.setup(modBusGroup, container, commonConfig);
 		}
 	}
 }
