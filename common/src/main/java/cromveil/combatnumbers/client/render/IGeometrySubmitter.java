@@ -23,4 +23,8 @@ public interface IGeometrySubmitter {
 	 */
 	void submitGeometry(PoseStack poseStack, RenderType renderType,
 			ICustomGeometryRenderer renderer);
+
+	/** Called once after all geometry for the frame has been submitted. */
+	default void flush() {
+	}
 }

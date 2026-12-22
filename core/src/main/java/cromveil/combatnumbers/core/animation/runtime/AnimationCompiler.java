@@ -50,15 +50,17 @@ public class AnimationCompiler {
 			channelStepLists.add(new ArrayList<>());
 		}
 
+		Random charRng = null;
 		for (int si = 0; si < steps.size(); si++) {
 			Step step = steps.get(si);
 			boolean stepHasStagger = step.hasStagger() && charCount > 0;
 			int stepChars = stepHasStagger ? charCount : 1;
 
-			for (var entry : step.channels().entrySet()) {
-				Channel ch = entry.getKey();
-				Interpolator interpolator = entry.getValue();
-				int chIdx = ch.ordinal();
+			for (int chIdx = 0; chIdx < Channel.COUNT; chIdx++) {
+				Interpolator interpolator = step.channel(Channel.byIndex(chIdx));
+				if (interpolator == null) {
+					continue;
+				}
 
 				float[] resolvedStarts = new float[charCount];
 				float explicitStart = interpolator.startValue();
@@ -70,8 +72,11 @@ public class AnimationCompiler {
 						resolvedStarts[c] = resolved;
 					}
 				} else {
+					if (charRng == null) {
+						charRng = new Random(0L);
+					}
 					for (int c = 0; c < charCount; c++) {
-						var charRng = new Random(seed ^ c);
+						charRng.setSeed(seed ^ c);
 						resolvedStarts[c] = resolveStart(interpolator, explicitStart,
 								carryValues[c][chIdx], charRng);
 					}

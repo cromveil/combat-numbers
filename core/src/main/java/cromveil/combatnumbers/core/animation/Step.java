@@ -1,12 +1,16 @@
 package cromveil.combatnumbers.core.animation;
 
+import java.util.Collections;
+import java.util.EnumMap;
 import java.util.Map;
 
 public record Step(String at, int startMs, int durationMs, int plays, String label,
 		Stagger stagger, Playback playback, Map<Channel, Interpolator> channels) {
 
 	public Step {
-		channels = Map.copyOf(channels);
+		EnumMap<Channel, Interpolator> ordered = new EnumMap<>(Channel.class);
+		ordered.putAll(channels);
+		channels = Collections.unmodifiableMap(ordered);
 		if (playback == null)
 			playback = Playback.FORWARD;
 	}

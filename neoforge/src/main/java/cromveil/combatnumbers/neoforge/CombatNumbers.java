@@ -58,7 +58,7 @@ public class CombatNumbers {
 		var broadcast = new BroadcastModule(config, network, styleTable, entityResolver);
 
 		modEventBus.addListener(RegisterPayloadHandlersEvent.class, e -> {
-			PayloadRegistrar registrar = e.registrar(Constants.MOD_ID);
+			PayloadRegistrar registrar = e.registrar(Constants.MOD_ID).optional();
 			registrar.playToClient(RenderPacket.TYPE, RenderPacket.STREAM_CODEC,
 					ClientPayloadHandlers::onRender);
 			registrar.playToClient(SyncAnimationDataPacket.TYPE,
