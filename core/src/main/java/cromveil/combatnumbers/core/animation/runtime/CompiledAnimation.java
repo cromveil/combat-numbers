@@ -26,11 +26,12 @@ public class CompiledAnimation implements IAnimationEvaluator {
 
 		out.reset();
 
-		for (Channel ch : Channel.values()) {
-			CompiledStep[] steps = channelSteps[ch.ordinal()];
+		for (int chIdx = 0; chIdx < Channel.COUNT; chIdx++) {
+			CompiledStep[] steps = channelSteps[chIdx];
 			if (steps == null || steps.length == 0)
 				continue;
 
+			Channel ch = Channel.byIndex(chIdx);
 			float acc = ch.defaultValue();
 
 			for (CompiledStep step : steps) {
