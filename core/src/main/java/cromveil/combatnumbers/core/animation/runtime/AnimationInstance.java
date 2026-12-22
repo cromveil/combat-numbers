@@ -7,7 +7,7 @@ import java.util.function.Consumer;
 public class AnimationInstance {
 
 	private final IAnimationEvaluator evaluator;
-	private final List<Consumer<AnimationInstance>> completeListeners = new ArrayList<>();
+	private List<Consumer<AnimationInstance>> completeListeners;
 	private boolean completeFired;
 
 	public AnimationInstance(IAnimationEvaluator evaluator) {
@@ -37,13 +37,18 @@ public class AnimationInstance {
 	public void update(float elapsedMs) {
 		if (!completeFired && evaluator.isComplete(elapsedMs)) {
 			completeFired = true;
-			for (var listener : completeListeners) {
-				listener.accept(this);
+			if (completeListeners != null) {
+				for (var listener : completeListeners) {
+					listener.accept(this);
+				}
 			}
 		}
 	}
 
 	public void onComplete(Consumer<AnimationInstance> listener) {
+		if (completeListeners == null) {
+			completeListeners = new ArrayList<>();
+		}
 		completeListeners.add(listener);
 	}
 }

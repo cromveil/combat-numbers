@@ -11,14 +11,14 @@ public enum Channel {
 	OPACITY(1f),
 	ROTATION(0f);
 
-	public static final int COUNT = values().length;
+	private static final Channel[] ALL = values();
+	public static final int COUNT = ALL.length;
 	public static final float[] DEFAULTS;
 
 	static {
-		Channel[] vals = values();
-		DEFAULTS = new float[vals.length];
-		for (int i = 0; i < vals.length; i++) {
-			DEFAULTS[i] = vals[i].defaultValue;
+		DEFAULTS = new float[ALL.length];
+		for (int i = 0; i < ALL.length; i++) {
+			DEFAULTS[i] = ALL[i].defaultValue;
 		}
 	}
 
@@ -26,6 +26,11 @@ public enum Channel {
 
 	Channel(float defaultValue) {
 		this.defaultValue = defaultValue;
+	}
+
+	/** Avoids {@code values()} array clones in hot sampling loops. */
+	public static Channel byIndex(int index) {
+		return ALL[index];
 	}
 
 	public float defaultValue() {

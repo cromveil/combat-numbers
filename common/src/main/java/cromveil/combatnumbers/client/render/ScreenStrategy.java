@@ -17,10 +17,9 @@ public final class ScreenStrategy extends BillboardStrategy {
 
 	@Override
 	protected float anchor(Vec3 worldPos) {
-		float depth = BillboardHelper.forwardDepth(cam, worldPos);
-		float guiPixelToWorld = BillboardHelper.guiPixelToWorld(cam, FIXED_DEPTH);
+		float depth = forwardDepth(worldPos);
+		float guiPixelToWorld = guiPixelsToWorld(FIXED_DEPTH);
 		float factor = FIXED_DEPTH / depth;
-		Vec3 camPos = cam.position();
 		ps.translate(
 				(worldPos.x - camPos.x) * factor,
 				(worldPos.y - camPos.y) * factor,

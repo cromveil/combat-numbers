@@ -25,4 +25,8 @@ public interface IHudRenderContext {
 	int guiWidth();
 
 	int guiHeight();
+
+	/** Called once after all HUD draw calls for the frame have been submitted. */
+	default void flush() {
+	}
 }

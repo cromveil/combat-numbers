@@ -19,14 +19,18 @@ public final class BillboardHelper {
 	}
 
 	public static float forwardDepth(RenderCamera cam, Vec3 worldPos) {
+		return forwardDepth(cam, worldPos, new Vector4f());
+	}
+
+	public static float forwardDepth(RenderCamera cam, Vec3 worldPos, Vector4f scratch) {
 		Vec3 camPos = cam.position();
-		Vector4f v = new Vector4f(
+		scratch.set(
 				(float) (worldPos.x - camPos.x),
 				(float) (worldPos.y - camPos.y),
 				(float) (worldPos.z - camPos.z),
 				1.0f);
-		cam.viewRotation().transform(v);
-		float depth = -v.z;
+		cam.viewRotation().transform(scratch);
+		float depth = -scratch.z;
 		return depth < 0.05f ? 0.05f : depth;
 	}
 
@@ -75,8 +79,12 @@ public final class BillboardHelper {
 	 *         rendered (i.e. it projects inside the screen).
 	 */
 	public static boolean isOnScreen(RenderCamera cam, Vec3 worldPos) {
+		return isOnScreen(cam, worldPos, new Vector4f());
+	}
+
+	public static boolean isOnScreen(RenderCamera cam, Vec3 worldPos, Vector4f clip) {
 		Vec3 camPos = cam.position();
-		Vector4f clip = new Vector4f(
+		clip.set(
 				(float) (worldPos.x - camPos.x),
 				(float) (worldPos.y - camPos.y),
 				(float) (worldPos.z - camPos.z),
