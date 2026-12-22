@@ -7,6 +7,7 @@ import cromveil.combatnumbers.client.animation.AnimationResolver;
 import cromveil.combatnumbers.client.render.FloatingText;
 import cromveil.combatnumbers.client.render.FloatingTextManager;
 import cromveil.combatnumbers.client.skins.ISkin;
+import cromveil.combatnumbers.client.skins.ISkinRenderer;
 import cromveil.combatnumbers.client.skins.SkinResolver;
 import cromveil.combatnumbers.config.Configs;
 import cromveil.combatnumbers.core.StableId;
@@ -73,14 +74,28 @@ public final class FloatingTextFactory {
 		StyleTable table = styleTable.get();
 		StableId skinId = table.skinAt(skinIndex);
 		StableId animId = table.animationAt(animationIndex);
+		double gameTime = level.getGameTime()
+				+ mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
+		spawnAtInner(worldPos, value, skinId, animId, gameTime);
+	}
+
+	public void spawnAt(Vec3 worldPos, float value, StableId skinId, StableId animId) {
+		Minecraft mc = Minecraft.getInstance();
+		var level = mc.level;
+		if (level == null) {
+			return;
+		}
+		double gameTime = level.getGameTime()
+				+ mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
+		spawnAtInner(worldPos, value, skinId, animId, gameTime);
+	}
+
+	private void spawnAtInner(Vec3 worldPos, float value, StableId skinId, StableId animId, double gameTime) {
 		ISkin skin = skinResolver.resolve(skinId);
 		Timeline timeline = animationResolver.resolve(animId);
 
 		String formattedValue = String.valueOf(Math.round(value));
-		var visual = skin.createVisual(formattedValue);
-
-		double gameTime = level.getGameTime()
-				+ mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
+		ISkinRenderer visual = skin.createVisual(formattedValue);
 
 		long seed = ThreadLocalRandom.current().nextLong();
 		IAnimationEvaluator eval = animationCompiler.compile(timeline, formattedValue.length(), seed);

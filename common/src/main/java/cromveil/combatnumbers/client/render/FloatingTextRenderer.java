@@ -19,19 +19,24 @@ public final class FloatingTextRenderer {
 		float falloffEnd = config.get(Configs.DISTANCE_FALLOFF_END).floatValue();
 		float minScale = config.get(Configs.DISTANCE_MIN_SCALE).floatValue();
 		float fontRef = BillboardHelper.fontReferenceHeight();
+		float offsetScale = baseFontSize / fontRef;
+		double maxRenderDistanceSq = (double) maxRenderDistance * maxRenderDistance;
 		Vec3 camPos = strategy.camPos();
 
 		for (FloatingText text : textManager.getActive()) {
 			Vec3 worldPos = text.worldPos;
+			double distanceSq = camPos.distanceToSqr(worldPos);
+			if (distanceSq > maxRenderDistanceSq)
+				continue;
+
+			if (strategy.cull(text))
+				continue;
 
 			float alpha = text.getAlpha();
 			if (alpha <= 0f)
 				continue;
 
-			double distance = camPos.distanceTo(worldPos);
-			if (distance > maxRenderDistance)
-				continue;
-
+			double distance = Math.sqrt(distanceSq);
 			if (distance < nearFadeDistance) {
 				float t = (float) Math.clamp(
 						(distance - MIN_FADE_DISTANCE) / (nearFadeDistance - MIN_FADE_DISTANCE),
@@ -40,9 +45,6 @@ public final class FloatingTextRenderer {
 				if (alpha <= 0f)
 					continue;
 			}
-
-			if (strategy.cull(text))
-				continue;
 
 			float perceivedScale;
 			if (distance <= falloffStart) {
@@ -56,7 +58,6 @@ public final class FloatingTextRenderer {
 
 			float animScale = text.getScaleMultiplier();
 			float scale = baseFontSize * text.scale * animScale;
-			float offsetScale = baseFontSize / fontRef;
 			float rot = text.getRotation();
 			float offX = text.getOffsetX() * offsetScale;
 			float offY = text.getOffsetY() * offsetScale;
@@ -79,5 +80,6 @@ public final class FloatingTextRenderer {
 						offX, offY, scale, rot, perceivedScale, alpha));
 			}
 		}
+		strategy.flush();
 	}
 }

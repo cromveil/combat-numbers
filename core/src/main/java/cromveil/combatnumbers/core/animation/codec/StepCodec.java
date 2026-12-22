@@ -9,7 +9,6 @@ import cromveil.combatnumbers.core.animation.Playback;
 import cromveil.combatnumbers.core.animation.Stagger;
 import cromveil.combatnumbers.core.animation.Step;
 
-import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
 
@@ -40,11 +39,9 @@ public final class StepCodec {
 			Codec.unboundedMap(Channel.CODEC, InterpolatorCodec.INTERPOLATOR_CODEC)
 					.optionalFieldOf("channels", Map.of())
 					.forGetter(Step::channels))
-			.apply(inst, (at, dur, plays, label, stagger, playback, channels) -> {
-				var copy = new LinkedHashMap<>(channels);
-				return new Step(at, -1, dur, plays, label.orElse(null),
-						stagger.orElse(null), playback, Map.copyOf(copy));
-			}));
+			.apply(inst, (at, dur, plays, label, stagger, playback, channels) ->
+					new Step(at, -1, dur, plays, label.orElse(null),
+							stagger.orElse(null), playback, channels)));
 
 	public static int resolveStart(String raw, int selfIndex, int prevStartMs, int prevEndMs,
 			Map<String, Integer> labelTimes) {
