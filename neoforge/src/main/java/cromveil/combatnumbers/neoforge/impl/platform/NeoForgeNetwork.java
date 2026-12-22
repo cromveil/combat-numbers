@@ -22,7 +22,7 @@ public class NeoForgeNetwork implements IPlatformNetwork {
 	@SuppressWarnings({"unchecked", "rawtypes"})
 	public void registerClientbound(CustomPacketPayload.Type type, StreamCodec codec) {
 		modEventBus.addListener(RegisterPayloadHandlersEvent.class, e -> {
-			PayloadRegistrar registrar = e.registrar(cromveil.combatnumbers.core.Constants.MOD_ID);
+			PayloadRegistrar registrar = e.registrar(cromveil.combatnumbers.core.Constants.MOD_ID).optional();
 			registrar.playToClient(type, codec);
 		});
 	}

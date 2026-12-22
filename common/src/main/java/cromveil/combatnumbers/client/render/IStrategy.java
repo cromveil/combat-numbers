@@ -30,6 +30,10 @@ public interface IStrategy {
 	/** Emit a single glyph (the whole text, or one staggered character). */
 	void draw(FloatingText text, int charIndex, boolean perChar, GlyphPlacement placement);
 
+	/** Called once after all active texts have been processed for the frame. */
+	default void flush() {
+	}
+
 	/** Resolved per-glyph placement produced by the shared driver. */
 	record GlyphPlacement(float offX, float offY, float scale, float rotation,
 			float perceivedScale, float alpha) {
