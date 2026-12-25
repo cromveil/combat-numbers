@@ -6,6 +6,7 @@
 		{ "when": { "type": "irons_spellbooks:ice_magic" },				"then": { "skin": "combatnumbers:ice", "animation": "combatnumbers:impact" } },
 		{ "when": { "type": "irons_spellbooks:holy_magic" },			"then": { "skin": "combatnumbers:holy", "animation": "combatnumbers:impact" } },
 		{ "when": { "type": "irons_spellbooks:heartstop" },				"then": { "skin": "combatnumbers:blood", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "irons_spellbooks:blood_cauldron" },		"then": { "skin": "combatnumbers:blood", "animation": "combatnumbers:impact" } },
 		{ "when": { "type": "irons_spellbooks:fire_field" },			"then": { "skin": "combatnumbers:fire", "animation": "combatnumbers:impact" } },
 		{ "when": { "type": "irons_spellbooks:evocation_magic" },		"then": { "skin": "combatnumbers:physical", "animation": "combatnumbers:impact" } },
 		{ "when": { "type": "irons_spellbooks:eldritch_magic" },		"then": { "skin": "combatnumbers:deep", "animation": "combatnumbers:impact" } },

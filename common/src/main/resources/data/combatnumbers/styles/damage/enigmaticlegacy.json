@@ -1,0 +1,15 @@
+{
+	"rules": [
+		{ "when": { "type": "enigmaticlegacy:darkness" },			"then": { "skin": "combatnumbers:wither", "animation": "combatnumbers:tick" } },
+		{ "when": { "type": "enigmaticlegacy:nemesis_curse" },		"then": { "skin": "combatnumbers:deep", "animation": "combatnumbers:impact_small" } },
+		
+		{ "when": { "type": "enigmaticaddons:abyss" },				"then": { "skin": "combatnumbers:deep", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "enigmaticaddons:evil_curse" },			"then": { "skin": "combatnumbers:deep", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "enigmaticaddons:false_justice" },		"then": { "skin": "combatnumbers:deep", "animation": "combatnumbers:impact" } },
+		
+		{ "when": { "type": "enigmaticlegacyplus:abyss" },			"then": { "skin": "combatnumbers:deep", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "enigmaticlegacyplus:darkness" },		"then": { "skin": "combatnumbers:wither", "animation": "combatnumbers:tick" } },
+		{ "when": { "type": "enigmaticlegacyplus:evil_curse" },		"then": { "skin": "combatnumbers:deep", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "enigmaticlegacyplus:nemesis_curse" },	"then": { "skin": "combatnumbers:deep", "animation": "combatnumbers:impact_small" } }
+	]
+}
