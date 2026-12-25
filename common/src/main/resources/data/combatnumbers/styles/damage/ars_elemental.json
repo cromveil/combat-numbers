@@ -1,0 +1,10 @@
+{
+	"rules": [
+		{ "when": { "type": "ars_elemental:beheading" },	"then": { "skin": "combatnumbers:physical", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "ars_elemental:cavitation" },	"then": { "skin": "combatnumbers:physical", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "ars_elemental:hellfire" },		"then": { "skin": "combatnumbers:fire", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "ars_elemental:poison" },		"then": { "skin": "combatnumbers:nature", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "ars_elemental:spark" },		"then": { "skin": "combatnumbers:lightning", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "ars_elemental:water_jet" },	"then": { "skin": "combatnumbers:water", "animation": "combatnumbers:impact" } }
+	]
+}

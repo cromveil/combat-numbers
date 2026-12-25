@@ -1,0 +1,24 @@
+{
+	"rules": [
+		{ "when": { "type": "spell_power:generic", "tags": ["spell_power:all"] },				"then": { "skin": "combatnumbers:magic", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "spell_power:arcane", "tags": ["spell_power:all"] },				"then": { "skin": "combatnumbers:magic", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "spell_power:fire", "tags": ["spell_power:all"] },					"then": { "skin": "combatnumbers:fire", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "spell_power:frost", "tags": ["spell_power:all"] },					"then": { "skin": "combatnumbers:ice", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "spell_power:healing", "tags": ["spell_power:all"] },				"then": { "skin": "combatnumbers:holy", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "spell_power:lightning", "tags": ["spell_power:all"] },				"then": { "skin": "combatnumbers:lightning", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "spell_power:soul", "tags": ["spell_power:all"] },					"then": { "skin": "combatnumbers:deep", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "spell_power:air", "tags": ["spell_power:all"] },					"then": { "skin": "combatnumbers:physical", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "spell_power:earth", "tags": ["spell_power:all"] },					"then": { "skin": "combatnumbers:nature", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "spell_power:water", "tags": ["spell_power:all"] },					"then": { "skin": "combatnumbers:water", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "spell_power:nature", "tags": ["spell_power:all"] },				"then": { "skin": "combatnumbers:nature", "animation": "combatnumbers:impact" } },
+
+		{ "when": { "type": "spell_power:spell_generic", "tags": ["spell_power:is_spell"] },	"then": { "skin": "combatnumbers:magic", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "spell_power:spell_arcane", "tags": ["spell_power:is_spell"] },		"then": { "skin": "combatnumbers:magic", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "spell_power:spell_fire", "tags": ["spell_power:is_spell"] },		"then": { "skin": "combatnumbers:fire", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "spell_power:spell_frost", "tags": ["spell_power:is_spell"] },		"then": { "skin": "combatnumbers:ice", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "spell_power:spell_healing", "tags": ["spell_power:is_spell"] },	"then": { "skin": "combatnumbers:holy", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "spell_power:spell_lightning", "tags": ["spell_power:is_spell"] },	"then": { "skin": "combatnumbers:lightning", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "spell_power:spell_soul", "tags": ["spell_power:is_spell"] },		"then": { "skin": "combatnumbers:deep", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "spell_power:spell_physical", "tags": ["spell_power:is_spell"] },	"then": { "skin": "combatnumbers:physical", "animation": "combatnumbers:impact" } }
+	]
+}

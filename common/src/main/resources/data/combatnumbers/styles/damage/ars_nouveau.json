@@ -1,0 +1,10 @@
+{
+    "rules": [
+		{ "when": { "type": "ars_nouveau:flare" },				"then": { "skin": "combatnumbers:fire", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "ars_nouveau:frost" },				"then": { "skin": "combatnumbers:ice", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "ars_nouveau:crush" },				"then": { "skin": "combatnumbers:physical", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "ars_nouveau:sourceberry_bush" },	"then": { "skin": "combatnumbers:physical", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "ars_nouveau:windshear" },			"then": { "skin": "combatnumbers:physical", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "ars_nouveau:spell" },				"then": { "skin": "combatnumbers:magic", "animation": "combatnumbers:impact" } }
+    ]
+}
