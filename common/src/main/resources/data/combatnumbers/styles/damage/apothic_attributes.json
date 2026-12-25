@@ -1,6 +1,14 @@
 {
 	"rules": [
+		{ "when": { "type": "attributeslib:bleeding" },			"then": { "skin": "combatnumbers:blood", "animation": "combatnumbers:impact_small" } },
+		{ "when": { "type": "attributeslib:cold_damage" },		"then": { "skin": "combatnumbers:ice", "animation": "combatnumbers:impact_small" } },
+		{ "when": { "type": "attributeslib:current_hp_damage" },	"then": { "skin": "combatnumbers:physical", "animation": "combatnumbers:impact_small" } },
+		{ "when": { "type": "attributeslib:detonation" },		"then": { "skin": "combatnumbers:fire", "animation": "combatnumbers:impact_small" } },
+		{ "when": { "type": "attributeslib:fire_damage" },		"then": { "skin": "combatnumbers:fire", "animation": "combatnumbers:impact_small" } },
+		{ "when": { "type": "apothic_attributes:bleeding" },		"then": { "skin": "combatnumbers:blood", "animation": "combatnumbers:impact_small" } },
 		{ "when": { "type": "apothic_attributes:cold_damage" },	"then": { "skin": "combatnumbers:ice", "animation": "combatnumbers:impact_small" } },
+		{ "when": { "type": "apothic_attributes:current_hp_damage" },	"then": { "skin": "combatnumbers:physical", "animation": "combatnumbers:impact_small" } },
+		{ "when": { "type": "apothic_attributes:detonation" },		"then": { "skin": "combatnumbers:fire", "animation": "combatnumbers:impact_small" } },
 		{ "when": { "type": "apothic_attributes:fire_damage" },	"then": { "skin": "combatnumbers:fire", "animation": "combatnumbers:impact_small" } }
 	]
 }
