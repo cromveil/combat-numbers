@@ -1,0 +1,5 @@
+{
+	"rules": [
+		{ "when": { "type": "gtbcs_geomancy_plus:geo_magic" },	"then": { "skin": "combatnumbers:nature", "animation": "combatnumbers:impact" } }
+	]
+}

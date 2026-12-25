@@ -1,0 +1,23 @@
+{
+	"rules": [
+		{ "when": { "type": "traveloptics:aerial_collapse" },		"then": { "skin": "combatnumbers:physical", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "traveloptics:aqua_magic" },			"then": { "skin": "combatnumbers:water", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "traveloptics:asteroid_impact_crater" },"then": { "skin": "combatnumbers:fire", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "traveloptics:blackout" },				"then": { "skin": "combatnumbers:deep", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "traveloptics:blizzard_damage" },		"then": { "skin": "combatnumbers:ice", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "traveloptics:eternal_hunger" },		"then": { "skin": "combatnumbers:wither", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "traveloptics:extended_water_bolt" },	"then": { "skin": "combatnumbers:water", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "traveloptics:lament_of_the_moon" },	"then": { "skin": "combatnumbers:magic", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "traveloptics:lingering_strain" },		"then": { "skin": "combatnumbers:physical", "animation": "combatnumbers:impact_small" } },
+		{ "when": { "type": "traveloptics:nullflare_blast" },		"then": { "skin": "combatnumbers:magic", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "traveloptics:nullflare_fire" },		"then": { "skin": "combatnumbers:fire", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "traveloptics:nullflare_ice" },			"then": { "skin": "combatnumbers:ice", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "traveloptics:phantom_bloom" },			"then": { "skin": "combatnumbers:nature", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "traveloptics:primordial_crest" },		"then": { "skin": "combatnumbers:physical", "animation": "combatnumbers:impact_small" } },
+		{ "when": { "type": "traveloptics:reversal" },				"then": { "skin": "combatnumbers:deep", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "traveloptics:tectonic_crest" },		"then": { "skin": "combatnumbers:fire", "animation": "combatnumbers:impact_small" } },
+		{ "when": { "type": "traveloptics:void_uppercut" },			"then": { "skin": "combatnumbers:deep", "animation": "combatnumbers:impact" } },
+		{ "when": { "type": "traveloptics:voidstrike_reaper_bonus_damage" },	"then": { "skin": "combatnumbers:deep", "animation": "combatnumbers:impact_small" } },
+		{ "when": { "type": "traveloptics:zaevorath_magic" },		"then": { "skin": "combatnumbers:magic", "animation": "combatnumbers:impact" } }
+	]
+}
